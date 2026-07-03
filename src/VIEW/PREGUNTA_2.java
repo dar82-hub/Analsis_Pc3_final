@@ -27,6 +27,11 @@ import java.util.Comparator;
 public class PREGUNTA_2 extends javax.swing.JFrame {
     private ListaNumeros lista = new ListaNumeros();
 private Txt_utp txt = new Txt_utp();
+private int comparacionesLineal = 0;
+private int comparacionesBinaria = 0;
+
+private long tiempoLineal = 0;
+private long tiempoBinaria = 0;
     /**
      * Creates new form PREGUNTA_2
      */
@@ -48,7 +53,6 @@ private Txt_utp txt = new Txt_utp();
         jPanel7 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
         btnmenu = new javax.swing.JButton();
-        jLabel5 = new javax.swing.JLabel();
         jPanel1 = new javax.swing.JPanel();
         jLabel3 = new javax.swing.JLabel();
         txtbuscar = new javax.swing.JTextField();
@@ -61,17 +65,21 @@ private Txt_utp txt = new Txt_utp();
         btnbuscar = new javax.swing.JButton();
         btnlimpiar = new javax.swing.JButton();
         btnanalis = new javax.swing.JButton();
-        jLabel2 = new javax.swing.JLabel();
         jPanel2 = new javax.swing.JPanel();
         jScrollPane2 = new javax.swing.JScrollPane();
         tablalineal = new javax.swing.JTable();
         jPanel3 = new javax.swing.JPanel();
         jScrollPane5 = new javax.swing.JScrollPane();
         tablabinaria = new javax.swing.JTable();
-        jLabel6 = new javax.swing.JLabel();
         jPanel4 = new javax.swing.JPanel();
         jScrollPane4 = new javax.swing.JScrollPane();
-        tablaoriginal = new javax.swing.JTable();
+        tabladesordenada = new javax.swing.JTable();
+        jScrollPane6 = new javax.swing.JScrollPane();
+        tablaordenada = new javax.swing.JTable();
+        jLabel6 = new javax.swing.JLabel();
+        jLabel8 = new javax.swing.JLabel();
+        jLabel7 = new javax.swing.JLabel();
+        jLabel9 = new javax.swing.JLabel();
 
         javax.swing.GroupLayout jDesktopPane1Layout = new javax.swing.GroupLayout(jDesktopPane1);
         jDesktopPane1.setLayout(jDesktopPane1Layout);
@@ -143,12 +151,8 @@ private Txt_utp txt = new Txt_utp();
                 .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel1)
                     .addComponent(btnmenu, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(0, 17, Short.MAX_VALUE))
+                .addGap(0, 12, Short.MAX_VALUE))
         );
-
-        jLabel5.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jLabel5.setForeground(java.awt.SystemColor.activeCaptionText);
-        jLabel5.setText("RESULTADO LINEAL");
 
         jPanel1.setBackground(java.awt.SystemColor.activeCaption);
         jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -213,7 +217,7 @@ private Txt_utp txt = new Txt_utp();
                 rbtcompararActionPerformed(evt);
             }
         });
-        jPanel1.add(rbtcomparar, new org.netbeans.lib.awtextra.AbsoluteConstraints(350, 200, 129, -1));
+        jPanel1.add(rbtcomparar, new org.netbeans.lib.awtextra.AbsoluteConstraints(360, 200, 129, -1));
 
         rbtinaria.setBackground(new java.awt.Color(0, 0, 0));
         rbtinaria.setForeground(java.awt.SystemColor.inactiveCaption);
@@ -251,7 +255,7 @@ private Txt_utp txt = new Txt_utp();
                 btnbuscarbtnpregun1ActionPerformed(evt);
             }
         });
-        jPanel1.add(btnbuscar, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 270, 140, 46));
+        jPanel1.add(btnbuscar, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 270, 140, 46));
 
         btnlimpiar.setBackground(new java.awt.Color(0, 0, 0));
         btnlimpiar.setFont(new java.awt.Font("Segoe UI Black", 0, 18)); // NOI18N
@@ -279,7 +283,7 @@ private Txt_utp txt = new Txt_utp();
                 btnlimpiarbtnpregun1ActionPerformed(evt);
             }
         });
-        jPanel1.add(btnlimpiar, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 270, 163, 46));
+        jPanel1.add(btnlimpiar, new org.netbeans.lib.awtextra.AbsoluteConstraints(340, 270, 163, 46));
 
         btnanalis.setBackground(new java.awt.Color(0, 0, 0));
         btnanalis.setFont(new java.awt.Font("Segoe UI Black", 0, 18)); // NOI18N
@@ -295,6 +299,9 @@ private Txt_utp txt = new Txt_utp();
         btnanalis.setFocusable(false);
         btnanalis.setVerifyInputWhenFocusTarget(false);
         btnanalis.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                btnanalisMouseEntered(evt);
+            }
             public void mouseExited(java.awt.event.MouseEvent evt) {
                 btnanalisMouseExited(evt);
             }
@@ -304,13 +311,12 @@ private Txt_utp txt = new Txt_utp();
                 btnanalisActionPerformed(evt);
             }
         });
-        jPanel1.add(btnanalis, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 280, -1, -1));
-
-        jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jLabel2.setForeground(java.awt.SystemColor.activeCaptionText);
-        jLabel2.setText("PANEL IZQUIERDO");
+        jPanel1.add(btnanalis, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 270, 170, -1));
 
         jPanel2.setBackground(java.awt.SystemColor.activeCaption);
+        jPanel2.setBorder(javax.swing.BorderFactory.createTitledBorder(""));
+        jPanel2.setForeground(new java.awt.Color(0, 0, 0));
+        jPanel2.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
 
         tablalineal.setBackground(java.awt.SystemColor.activeCaptionText);
         tablalineal.setForeground(new java.awt.Color(255, 255, 255));
@@ -338,16 +344,16 @@ private Txt_utp txt = new Txt_utp();
         jPanel2Layout.setHorizontalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
-                .addGap(18, 18, 18)
+                .addGap(17, 17, 17)
                 .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 480, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(24, Short.MAX_VALUE))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel2Layout.createSequentialGroup()
-                .addGap(15, 15, 15)
-                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 243, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(14, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
+                .addContainerGap(16, Short.MAX_VALUE)
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 253, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
         );
 
         jPanel3.setBackground(java.awt.SystemColor.activeCaption);
@@ -378,27 +384,23 @@ private Txt_utp txt = new Txt_utp();
         jPanel3Layout.setHorizontalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel3Layout.createSequentialGroup()
-                .addGap(15, 15, 15)
+                .addGap(16, 16, 16)
                 .addComponent(jScrollPane5, javax.swing.GroupLayout.PREFERRED_SIZE, 491, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(17, Short.MAX_VALUE))
+                .addContainerGap(16, Short.MAX_VALUE))
         );
         jPanel3Layout.setVerticalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
-                .addGap(30, 30, 30)
-                .addComponent(jScrollPane5, javax.swing.GroupLayout.DEFAULT_SIZE, 263, Short.MAX_VALUE)
-                .addContainerGap())
+            .addGroup(jPanel3Layout.createSequentialGroup()
+                .addGap(21, 21, 21)
+                .addComponent(jScrollPane5, javax.swing.GroupLayout.DEFAULT_SIZE, 265, Short.MAX_VALUE)
+                .addGap(15, 15, 15))
         );
-
-        jLabel6.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jLabel6.setForeground(java.awt.SystemColor.activeCaptionText);
-        jLabel6.setText("RESULTADO BINARIA");
 
         jPanel4.setBackground(java.awt.SystemColor.activeCaption);
 
-        tablaoriginal.setBackground(java.awt.SystemColor.activeCaptionText);
-        tablaoriginal.setForeground(new java.awt.Color(255, 255, 255));
-        tablaoriginal.setModel(new javax.swing.table.DefaultTableModel(
+        tabladesordenada.setBackground(java.awt.SystemColor.activeCaptionText);
+        tabladesordenada.setForeground(new java.awt.Color(255, 255, 255));
+        tabladesordenada.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null},
                 {null},
@@ -409,24 +411,71 @@ private Txt_utp txt = new Txt_utp();
                 "NUMERO"
             }
         ));
-        jScrollPane4.setViewportView(tablaoriginal);
+        jScrollPane4.setViewportView(tabladesordenada);
+
+        tablaordenada.setBackground(java.awt.SystemColor.activeCaptionText);
+        tablaordenada.setForeground(new java.awt.Color(255, 255, 255));
+        tablaordenada.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null},
+                {null},
+                {null},
+                {null}
+            },
+            new String [] {
+                "NUMERO"
+            }
+        ));
+        jScrollPane6.setViewportView(tablaordenada);
+
+        jLabel6.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jLabel6.setForeground(java.awt.SystemColor.activeCaptionText);
+        jLabel6.setText("RESULTADO DESORDENADO");
+
+        jLabel8.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jLabel8.setForeground(java.awt.SystemColor.activeCaptionText);
+        jLabel8.setText("RESULTADO ORDENADO");
 
         javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
         jPanel4.setLayout(jPanel4Layout);
         jPanel4Layout.setHorizontalGroup(
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel4Layout.createSequentialGroup()
-                .addGap(95, 95, 95)
-                .addComponent(jScrollPane4, javax.swing.GroupLayout.PREFERRED_SIZE, 270, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(13, 13, 13)
+                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 204, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(jPanel4Layout.createSequentialGroup()
+                        .addComponent(jScrollPane4, javax.swing.GroupLayout.PREFERRED_SIZE, 211, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(0, 0, Short.MAX_VALUE)))
+                .addGap(50, 50, 50)
+                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jScrollPane6, javax.swing.GroupLayout.PREFERRED_SIZE, 205, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel4Layout.createSequentialGroup()
+                        .addComponent(jLabel8, javax.swing.GroupLayout.PREFERRED_SIZE, 163, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(23, 23, 23)))
+                .addGap(24, 24, 24))
         );
         jPanel4Layout.setVerticalGroup(
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel4Layout.createSequentialGroup()
-                .addGap(15, 15, 15)
-                .addComponent(jScrollPane4, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
-                .addContainerGap())
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel4Layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel8, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(jScrollPane4, javax.swing.GroupLayout.PREFERRED_SIZE, 239, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane6, javax.swing.GroupLayout.PREFERRED_SIZE, 241, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(28, 28, 28))
         );
+
+        jLabel7.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jLabel7.setForeground(java.awt.SystemColor.activeCaptionText);
+        jLabel7.setText("RESULTADO LINEAL");
+
+        jLabel9.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jLabel9.setForeground(java.awt.SystemColor.activeCaptionText);
+        jLabel9.setText("RESULTADO BINARIA");
 
         javax.swing.GroupLayout pre1Layout = new javax.swing.GroupLayout(pre1);
         pre1.setLayout(pre1Layout);
@@ -435,56 +484,50 @@ private Txt_utp txt = new Txt_utp();
             .addComponent(jPanel7, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(pre1Layout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(pre1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                    .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, 490, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel2, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 163, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGroup(pre1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, 502, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(pre1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jPanel3, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, 163, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel9, javax.swing.GroupLayout.PREFERRED_SIZE, 163, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(pre1Layout.createSequentialGroup()
-                        .addGroup(pre1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 163, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 163, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(0, 0, Short.MAX_VALUE)))
-                .addContainerGap())
+                        .addGap(6, 6, 6)
+                        .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(22, Short.MAX_VALUE))
         );
         pre1Layout.setVerticalGroup(
             pre1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pre1Layout.createSequentialGroup()
                 .addComponent(jPanel7, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(pre1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(pre1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(pre1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addGroup(pre1Layout.createSequentialGroup()
-                        .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, 352, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(11, 11, 11)
+                        .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, 352, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(pre1Layout.createSequentialGroup()
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                    .addGroup(pre1Layout.createSequentialGroup()
+                        .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(12, 12, 12)
-                        .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(0, 15, Short.MAX_VALUE)))
-                .addContainerGap())
+                        .addComponent(jLabel9, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(8, 8, 8)
+                .addGroup(pre1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, 301, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addComponent(pre1, javax.swing.GroupLayout.PREFERRED_SIZE, 1031, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 0, Short.MAX_VALUE))
+            .addComponent(pre1, javax.swing.GroupLayout.PREFERRED_SIZE, 1066, javax.swing.GroupLayout.PREFERRED_SIZE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(pre1, javax.swing.GroupLayout.DEFAULT_SIZE, 760, Short.MAX_VALUE)
+            .addComponent(pre1, javax.swing.GroupLayout.PREFERRED_SIZE, 743, javax.swing.GroupLayout.PREFERRED_SIZE)
         );
 
         pack();
@@ -519,22 +562,18 @@ private Txt_utp txt = new Txt_utp();
 
             txtarchivo.setText(archivo.getAbsolutePath());
 
-            // Limpiar lista antes de volver a cargar
             lista = new ListaNumeros();
 
-            // Leer archivo
             Txt_utp.cargarArchivo(
                     archivo.getAbsolutePath(),
                     lista
             );
 
-            // Modelo de la tabla original
             DefaultTableModel modeloOriginal =
-                    (DefaultTableModel) tablaoriginal.getModel();
+                    (DefaultTableModel) tabladesordenada.getModel();
 
             modeloOriginal.setRowCount(0);
 
-            // Llenar tabla original
             for (Numero n : lista.getLista()) {
 
                 modeloOriginal.addRow(new Object[]{
@@ -543,11 +582,9 @@ private Txt_utp txt = new Txt_utp();
 
             }
 
-            // Limpiar las demás tablas
             ((DefaultTableModel) tablalineal.getModel()).setRowCount(0);
             ((DefaultTableModel) tablabinaria.getModel()).setRowCount(0);
 
-            // Limpiar análisis
             
 
             JOptionPane.showMessageDialog(
@@ -620,6 +657,9 @@ private Txt_utp txt = new Txt_utp();
 
         lineal.buscar(lista.getLista(), numeroBuscar);
 
+comparacionesLineal = lineal.getComparaciones();
+tiempoLineal = lineal.getTiempo();
+
         DefaultTableModel modelo =
                 (DefaultTableModel) tablalineal.getModel();
 
@@ -635,18 +675,31 @@ private Txt_utp txt = new Txt_utp();
 
     }
 
-    //===========================
-    // BUSQUEDA BINARIA
-    //===========================
+  
 
     else if (rbtinaria.isSelected()) {
 
-        ArrayList<Numero> copia = new ArrayList<>(lista.getLista());
+       ArrayList<Numero> copia = new ArrayList<>(lista.getLista());
 
-        Collections.sort(copia,
-                Comparator.comparingInt(Numero::getValor));
+Collections.sort(copia,
+        Comparator.comparingInt(Numero::getValor));
+
+DefaultTableModel modeloOrdenado =
+        (DefaultTableModel) tablaordenada.getModel();
+
+modeloOrdenado.setRowCount(0);
+
+for (Numero n : copia) {
+
+    modeloOrdenado.addRow(new Object[]{
+        n.getValor()
+    });
+
+}
 
         Busqueda_binaria binaria = new Busqueda_binaria();
+        comparacionesBinaria = binaria.getComparaciones();
+tiempoBinaria = binaria.getTiempo();
 
         binaria.buscar(copia, numeroBuscar);
 
@@ -669,18 +722,35 @@ private Txt_utp txt = new Txt_utp();
     else if (rbtcomparar.isSelected()) {
 
         Busqueda_lineal lineal = new Busqueda_lineal();
+        
 
         lineal.buscar(lista.getLista(), numeroBuscar);
+        comparacionesLineal = lineal.getComparaciones();
+tiempoLineal = lineal.getTiempo();
 
         ArrayList<Numero> copia = new ArrayList<>(lista.getLista());
 
         Collections.sort(copia,
                 Comparator.comparingInt(Numero::getValor));
+        DefaultTableModel modeloOrdenado =
+        (DefaultTableModel) tablaordenada.getModel();
+
+modeloOrdenado.setRowCount(0);
+
+for (Numero n : copia) {
+
+    modeloOrdenado.addRow(new Object[]{
+        n.getValor()
+    });
+
+}
 
         Busqueda_binaria binaria = new Busqueda_binaria();
+  
 
         binaria.buscar(copia, numeroBuscar);
-
+      comparacionesBinaria = binaria.getComparaciones();
+tiempoBinaria = binaria.getTiempo();
         DefaultTableModel modeloL =
                 (DefaultTableModel) tablalineal.getModel();
 
@@ -769,6 +839,39 @@ private Txt_utp txt = new Txt_utp();
 
     private void btnanalisActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnanalisActionPerformed
         // TODO add your handling code here:
+          String mensaje = "";
+
+    mensaje += "------------------ANALISIS OÑO -----------------\n\n";
+
+    mensaje += "BUSQUEDA LINEAL\n";
+    mensaje += "Comparaciones : " + comparacionesLineal + "\n";
+    mensaje += "Tiempo : " + tiempoLineal + " ns\n\n";
+
+    mensaje += "BUSQUEDA BINARIA\n";
+    mensaje += "Comparaciones : " + comparacionesBinaria + "\n";
+    mensaje += "Tiempo : " + tiempoBinaria + " ns\n\n";
+
+    mensaje += "CONCLUSION\n";
+
+    if (comparacionesBinaria < comparacionesLineal) {
+        mensaje += "- La búsqueda binaria realizó menos comparaciones.\n";
+    } else {
+        mensaje += "- La búsqueda lineal realizó menos comparaciones.\n";
+    }
+
+    if (tiempoBinaria < tiempoLineal) {
+        mensaje += "- La búsqueda binaria fue más rápida porque trabaja sobre los datos ordenados y divide la búsqueda en mitades.";
+    } else {
+        mensaje += "- La búsqueda lineal fue más rápida para este conjunto de datos.";
+    }
+
+    JOptionPane.showMessageDialog(
+    this,
+    mensaje,
+    "ANÁLISIS",
+    JOptionPane.INFORMATION_MESSAGE
+);
+       
     }//GEN-LAST:event_btnanalisActionPerformed
 
     private void btnanalisMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnanalisMouseExited
@@ -780,6 +883,11 @@ private Txt_utp txt = new Txt_utp();
         );
         btnanalis.setBackground(new Color(45,45,45));
     }//GEN-LAST:event_btnanalisMouseExited
+
+    private void btnanalisMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnanalisMouseEntered
+        // TODO add your handling code here:
+           btnanalis.setBorder(null);
+    }//GEN-LAST:event_btnanalisMouseEntered
 
     /**
      * @param args the command line arguments
@@ -794,11 +902,12 @@ private Txt_utp txt = new Txt_utp();
     private javax.swing.JButton btnmenu;
     private javax.swing.JDesktopPane jDesktopPane1;
     private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel7;
+    private javax.swing.JLabel jLabel8;
+    private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
@@ -807,13 +916,15 @@ private Txt_utp txt = new Txt_utp();
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JScrollPane jScrollPane4;
     private javax.swing.JScrollPane jScrollPane5;
+    private javax.swing.JScrollPane jScrollPane6;
     private javax.swing.JPanel pre1;
     private javax.swing.JRadioButton rbtcomparar;
     private javax.swing.JRadioButton rbtinaria;
     private javax.swing.JRadioButton rbtlineal;
     private javax.swing.JTable tablabinaria;
+    private javax.swing.JTable tabladesordenada;
     private javax.swing.JTable tablalineal;
-    private javax.swing.JTable tablaoriginal;
+    private javax.swing.JTable tablaordenada;
     private javax.swing.JTextField txtarchivo;
     private javax.swing.JTextField txtbuscar;
     // End of variables declaration//GEN-END:variables

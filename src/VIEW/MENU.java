@@ -40,6 +40,7 @@ public class MENU extends javax.swing.JFrame {
         btnpregunt2 = new javax.swing.JButton();
         btnpregunt3 = new javax.swing.JButton();
         btnpregunt4 = new javax.swing.JButton();
+        btnsalir = new javax.swing.JButton();
         jPanel6 = new javax.swing.JPanel();
         jPanel7 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
@@ -149,7 +150,7 @@ public class MENU extends javax.swing.JFrame {
         btnpregunt3.setBackground(new java.awt.Color(0, 0, 0));
         btnpregunt3.setFont(new java.awt.Font("Segoe UI Black", 0, 18)); // NOI18N
         btnpregunt3.setForeground(java.awt.SystemColor.activeCaption);
-        btnpregunt3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/ICON/BUSCA_ORIGINAL.png"))); // NOI18N
+        btnpregunt3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/ICON/recursidadddd.png"))); // NOI18N
         btnpregunt3.setText("PREGUNTA 3");
         btnpregunt3.setAutoscrolls(true);
         btnpregunt3.setContentAreaFilled(false);
@@ -200,28 +201,56 @@ public class MENU extends javax.swing.JFrame {
             }
         });
 
+        btnsalir.setBackground(new java.awt.Color(0, 0, 0));
+        btnsalir.setFont(new java.awt.Font("Segoe UI Black", 0, 18)); // NOI18N
+        btnsalir.setForeground(java.awt.SystemColor.activeCaption);
+        btnsalir.setIcon(new javax.swing.ImageIcon(getClass().getResource("/ICON/salir.png"))); // NOI18N
+        btnsalir.setText("SALIR");
+        btnsalir.setAutoscrolls(true);
+        btnsalir.setContentAreaFilled(false);
+        btnsalir.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnsalir.setDoubleBuffered(true);
+        btnsalir.setFocusCycleRoot(true);
+        btnsalir.setFocusPainted(false);
+        btnsalir.setFocusable(false);
+        btnsalir.setVerifyInputWhenFocusTarget(false);
+        btnsalir.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                btnsalirMouseEntered(evt);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                btnsalirMouseExited(evt);
+            }
+        });
+        btnsalir.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnsalirbtnpregun1ActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout jPanel5Layout = new javax.swing.GroupLayout(jPanel5);
         jPanel5.setLayout(jPanel5Layout);
         jPanel5Layout.setHorizontalGroup(
             jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel5Layout.createSequentialGroup()
-                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addGroup(jPanel5Layout.createSequentialGroup()
-                        .addGap(24, 24, 24)
-                        .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                .addGroup(jPanel5Layout.createSequentialGroup()
-                                    .addComponent(btnini1, javax.swing.GroupLayout.PREFERRED_SIZE, 163, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addGap(47, 47, 47))
-                                .addComponent(btnpregunt3, javax.swing.GroupLayout.PREFERRED_SIZE, 215, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addComponent(btnpregunt2, javax.swing.GroupLayout.PREFERRED_SIZE, 206, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGroup(jPanel5Layout.createSequentialGroup()
-                                .addGap(5, 5, 5)
-                                .addComponent(btnpregunt1, javax.swing.GroupLayout.PREFERRED_SIZE, 212, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                        .addGap(29, 29, 29)
+                        .addComponent(btnini1, javax.swing.GroupLayout.PREFERRED_SIZE, 163, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(jPanel5Layout.createSequentialGroup()
                         .addContainerGap()
-                        .addComponent(btnpregunt4)))
-                .addContainerGap(19, Short.MAX_VALUE))
+                        .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(btnsalir, javax.swing.GroupLayout.PREFERRED_SIZE, 215, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                .addComponent(btnpregunt2, javax.swing.GroupLayout.PREFERRED_SIZE, 206, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(btnpregunt1, javax.swing.GroupLayout.PREFERRED_SIZE, 212, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(jPanel5Layout.createSequentialGroup()
+                                .addGap(6, 6, 6)
+                                .addComponent(btnpregunt3, javax.swing.GroupLayout.PREFERRED_SIZE, 215, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                    .addGroup(jPanel5Layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(btnpregunt4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                .addContainerGap(33, Short.MAX_VALUE))
         );
         jPanel5Layout.setVerticalGroup(
             jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -230,13 +259,15 @@ public class MENU extends javax.swing.JFrame {
                 .addComponent(btnini1, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(64, 64, 64)
                 .addComponent(btnpregunt1, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 76, Short.MAX_VALUE)
+                .addGap(69, 69, 69)
                 .addComponent(btnpregunt2, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(73, 73, 73)
+                .addGap(59, 59, 59)
                 .addComponent(btnpregunt3, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(70, 70, 70)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 60, Short.MAX_VALUE)
                 .addComponent(btnpregunt4, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(114, 114, 114))
+                .addGap(60, 60, 60)
+                .addComponent(btnsalir, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(39, 39, 39))
         );
 
         jPanel2.add(jPanel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 260, 670));
@@ -416,10 +447,17 @@ public class MENU extends javax.swing.JFrame {
 
     private void btnpregunt3MouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnpregunt3MouseEntered
         // TODO add your handling code here:
+                 btnpregunt3.setBorder(
+    BorderFactory.createLineBorder(
+        new Color(2,0,0),2
+    )
+);
+     btnpregunt3.setBackground(new Color(45,45,45));
     }//GEN-LAST:event_btnpregunt3MouseEntered
 
     private void btnpregunt3MouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnpregunt3MouseExited
         // TODO add your handling code here:
+         btnpregunt3.setBorder(null);
     }//GEN-LAST:event_btnpregunt3MouseExited
 
     private void btnpregunt3btnpregun1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnpregunt3btnpregun1ActionPerformed
@@ -430,10 +468,17 @@ public class MENU extends javax.swing.JFrame {
 
     private void btnpregunt4MouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnpregunt4MouseEntered
         // TODO add your handling code here:
+                 btnpregunt4.setBorder(
+    BorderFactory.createLineBorder(
+        new Color(2,0,0),2
+    )
+);
+     btnpregunt4.setBackground(new Color(45,45,45));
     }//GEN-LAST:event_btnpregunt4MouseEntered
 
     private void btnpregunt4MouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnpregunt4MouseExited
         // TODO add your handling code here:
+         btnpregunt4.setBorder(null);
     }//GEN-LAST:event_btnpregunt4MouseExited
 
     private void btnpregunt4btnpregun1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnpregunt4btnpregun1ActionPerformed
@@ -447,6 +492,26 @@ public class MENU extends javax.swing.JFrame {
     ventana4.setVisible(true);
     }//GEN-LAST:event_btnpregunt4btnpregun1ActionPerformed
 
+    private void btnsalirMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnsalirMouseEntered
+        // TODO add your handling code here:
+                 btnsalir.setBorder(
+    BorderFactory.createLineBorder(
+        new Color(2,0,0),2
+    )
+);
+     btnsalir.setBackground(new Color(45,45,45));
+    }//GEN-LAST:event_btnsalirMouseEntered
+
+    private void btnsalirMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnsalirMouseExited
+        // TODO add your handling code here:
+         btnsalir.setBorder(null);
+    }//GEN-LAST:event_btnsalirMouseExited
+
+    private void btnsalirbtnpregun1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnsalirbtnpregun1ActionPerformed
+        // TODO add your handling code here:
+        System.exit(0);
+    }//GEN-LAST:event_btnsalirbtnpregun1ActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -459,6 +524,7 @@ public class MENU extends javax.swing.JFrame {
     private javax.swing.JButton btnpregunt2;
     private javax.swing.JButton btnpregunt3;
     private javax.swing.JButton btnpregunt4;
+    private javax.swing.JButton btnsalir;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
